@@ -1,0 +1,12 @@
+sources:
+  demo_logs:
+    type: demo_logs
+    format: syslog
+
+sinks:
+  console:
+    type: console
+    inputs:
+      - demo_logs
+    encoding:
+      codec: json
