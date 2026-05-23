@@ -1,15 +1,14 @@
----
-
-- name: Install Vector package
+- name: Download Vector package
   ansible.builtin.get_url:
     url: "{{ vector_download_url }}"
-    dest: "/tmp/vector.rpm"
+    dest: "/tmp/vector.deb"
     mode: "0644"
 
 - name: Install Vector
-  ansible.builtin.yum:
-    name: "/tmp/vector.rpm"
+  ansible.builtin.apt:
+    deb: "/tmp/vector.deb"
     state: present
+    update_cache: true
 
 - name: Create Vector config directory
   ansible.builtin.file:
@@ -29,5 +28,3 @@
     name: "{{ vector_service_name }}"
     state: started
     enabled: true
----
-# tasks file for vector-role
